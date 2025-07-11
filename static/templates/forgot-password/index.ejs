@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir Senha - Orit Inventário</title>
+    <style type="text/css">
+        @font-face {
+            font-family: 'MADE Tommy Regular';
+            src: url('/static/fonts/MADE\ Tommy\ Soft\ Regular\ PERSONAL\ USE.otf') format('opentype');
+        }
+
+        /* Reset styles */
+        body,
+        p,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        table,
+        td {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Base styles */
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: none;
+            -ms-text-size-adjust: none;
+            width: 100%;
+        }
+
+        /* Container styles */
+        .email-container {
+            width: 90% !important;
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 30px;
+        }
+
+        /* Logo styles */
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            width: 150px;
+            height: auto;
+        }
+
+        /* Content box styles */
+        .content-box {
+            background-color: #F9F5EE;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-box-text {
+            width: 70%;
+            font-size: 18px;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        .lock-icon {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+        }
+
+        /* Text styles */
+        .heading {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .instructions {
+            font-size: 16px;
+            color: #333333;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            font-weight: bold;
+        }
+
+        /* Button styles */
+        .button-container {
+            text-align: center;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #121212;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 100;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Divider */
+        .divider {
+            border-top: 1px solid #e0e0e0;
+            margin: 30px 0;
+        }
+
+        /* For Outlook */
+        .ExternalClass {
+            width: 100%;
+        }
+
+        /* For mobile */
+        @media screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+                padding: 20px !important;
+            }
+
+            .content-box {
+                padding: 20px !important;
+            }
+
+            .content-box-text {
+                width: 100% !important;
+                text-align: center !important;
+            }
+
+            .lock-icon {
+                position: static !important;
+                display: block !important;
+                margin: 0 auto 20px !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #f5f5f5; font-family: Verdana, Arial, sans-serif;">
+    <!-- Email wrapper -->
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="min-width: 100%; background-color: #f5f5f5;">
+        <tr>
+            <td align="center" valign="top" style="padding: 40px 5%;">
+                <!-- Email container -->
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" class="email-container"
+                    style="background-color: #ffffff; border-radius: 30px; overflow: hidden; width: 90% !important; max-width: 900px;">
+                    <tr>
+                        <td align="center" valign="top" style="padding: 40px;">
+                            <!-- Logo -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <td align="center" valign="top" class="logo">
+                                    <img src="<%= assetUrlLogo %>" alt="Orit Inventário"
+                                        style="width: 150px; height: auto; margin-bottom: 22px;">
+                                </td>
+                            </table>
+
+                            <!-- Divider -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td class="divider"></td>
+                                </tr>
+                            </table>
+
+                            <!-- Content Box -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-top: 30px;">
+                                <tr>
+                                    <td align="center" valign="top">
+                                        <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                                            class="content-box" style="background-color: #F9F5EE; border-radius: 10px;">
+                                            <tr
+                                                style="display: flex; align-items: center; padding: 20px 100px 20px 80px;">
+                                                <!-- Text Column -->
+                                                <td style="width: 70%; vertical-align: top;">
+                                                    <p
+                                                        style="font-size: 24px; font-weight: bold; color: #333333; line-height: 1.5;">
+                                                        Recebemos um pedido<br>
+                                                        para redefinir a sua senha.
+                                                    </p>
+                                                </td>
+                                                <!-- Circle Column -->
+                                                <td style="width: 30%; text-align: center;">
+                                                    <div
+                                                        style="width: 130px; height: 130px; border-radius: 9999px; display: inline-block; background-color: #ffffff;">
+                                                        <img src="<%= assetUrlResetPwd %>" alt="Lock Icon"
+                                                            style="width: 80px; height: 80px; margin: 20px 20px 28px 28px;">
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Main Content -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td align="center" valign="top">
+                                        <h1 class="heading"
+                                            style="font-size: 22px; font-weight: 400; color: #333333; margin-bottom: 20px;">
+                                            Esqueceu sua senha? Sem problemas!
+                                        </h1>
+                                        <p class="instructions"
+                                            style="font-size: 22px; font-weight: 400; color: #333333; line-height: 1.5; margin-bottom: 30px;">
+                                            Para prosseguir, clique no link abaixo e siga as instruções<br>
+                                            para criar uma nova senha:
+                                        </p>
+                                        <div class="button-container">
+                                            <a href="<%= resetPasswordUrl %>" class="button"
+                                                style="display: inline-block; background-color: #121212; color: #ffffff; font-size: 16px; font-weight: 100; text-decoration: none; padding: 15px 40px; border-radius: 11px; text-transform: uppercase; letter-spacing: 1px;">
+                                                Criar Nova Senha
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

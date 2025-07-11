@@ -1,0 +1,18 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "../",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "moduleNameMapper": {
+    "src/(.*)": "<rootDir>/src/$1",
+    "test/(.*)": "<rootDir>/test/$1"
+  },
+  "coverageDirectory": "../coverage",
+  "globalSetup": "./test/config/jest.setup.ts",
+  "globalTeardown": "./test/config/jest.teardown.ts",
+  "maxWorkers": 1,
+  "testTimeout": 30000
+}

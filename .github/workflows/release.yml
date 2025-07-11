@@ -1,0 +1,106 @@
+name: Release Version
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: 'Tipo de versão (major, minor, patch)'
+        required: true
+        default: 'minor'
+        type: choice
+        options:
+          - major
+          - minor
+
+  push:
+    branches:
+      - main
+      - hotfix/*
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '22'
+
+      - name: Set Git identity
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+
+      - name: Determine release type
+        id: determine_release_type
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/heads/hotfix/* ]]; then
+            echo "release_type=patch" >> $GITHUB_ENV
+          elif [ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]; then
+            echo "release_type=${{ github.event.inputs.release_type }}" >> $GITHUB_ENV
+          else
+            echo "release_type=minor" >> $GITHUB_ENV
+          fi
+
+      - name: Merge changes for minor/major release
+        if: ${{ github.event.inputs.release_type == 'minor' || github.event.inputs.release_type == 'major' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch origin
+          git checkout main
+          git pull origin main
+          git merge homolog --no-ff -m "Merge changes from homolog for ${{ github.event.inputs.release_type }} release" || true
+          git status
+          if git ls-files -u | grep -q .; then
+            echo "Conflitos encontrados. Tentando resolver automaticamente..."
+            git merge --strategy-option=theirs --no-edit || true
+            git add .
+            git commit -m "Resolve conflicts automatically" || true
+          else
+            echo "Nenhum conflito encontrado."
+          fi
+          git push origin main
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Push resolved changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch --all
+          git push --follow-tags origin main
+
+      - name: Generate version
+        run: npm run release -- --release-as ${{ env.release_type }}
+
+      - name: Push changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch --all
+          git push --follow-tags origin main
+
+      - name: Merge changes to develop and homolog
+        if: ${{ startsWith(github.ref, 'refs/heads/hotfix/') }}
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git checkout develop
+          git pull origin develop
+          git merge main --no-ff -m "Merge changes from main after hotfix"
+          git push origin develop
+
+          git checkout homolog
+          git pull origin homolog
+          git merge main --no-ff -m "Merge changes from main after hotfix"
+          git push origin homolog

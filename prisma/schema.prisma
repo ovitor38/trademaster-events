@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String    @id @default(cuid()) @db.Char(26)
+  email       String    @unique @db.VarChar(255)
+  password    String    @db.Char(60)
+  name        String    @db.VarChar(120)
+  position    String    @db.VarChar(120)
+  picture_url String?   @db.Text
+  phone       String?   @db.VarChar(20)
+  workplace   String    @db.VarChar(120)
+  cpf         String?   @db.VarChar(14)
+  birthdate   DateTime? @db.Date
+  notes       String?   @db.Text
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+
+  roles                 UserRole[]
+  auth                  Auth[]
+  forgotPasswordRequest ForgotPasswordRequest[]
+  profilePicture        ProfilePicture?
+
+  @@map("users")
+}
+
+model Role {
+  id         String   @id @default(cuid()) @db.Char(26)
+  name       String   @db.VarChar(255)
+  enum_value String   @unique @db.VarChar(100)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  users UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  id          String   @id @default(cuid()) @db.Char(26)
+  user_id     String   @db.Char(26)
+  role_id     String   @db.Char(26)
+  assigned_at DateTime @default(now())
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  user User @relation(fields: [user_id], references: [id])
+  role Role @relation(fields: [role_id], references: [id])
+
+  @@unique([user_id, role_id])
+  @@map("users_roles")
+}
+
+model Auth {
+  id         String    @id @default(cuid()) @db.Char(26)
+  token      String    @db.Text
+  expires_at DateTime?
+  user_id    String    @db.Char(26)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("auth")
+}
+
+model ForgotPasswordRequest {
+  id         String   @id @default(cuid()) @db.Char(26)
+  token      String   @unique @db.Char(26)
+  is_used    Boolean  @default(false)
+  expires_at DateTime
+  user_id    String   @db.Char(26)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("forgot_password_requests")
+}
+
+model ProfilePicture {
+  id         String   @id @default(cuid()) @db.Char(26)
+  file_name  String   @unique @db.VarChar(255)
+  file_path  String   @db.Text
+  user_id    String   @unique @db.Char(26)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("profile_pictures")
+}
