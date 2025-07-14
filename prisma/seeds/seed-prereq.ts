@@ -1,7 +1,5 @@
 import { PrismaClient } from '@prisma/client';
 import {
-  seedInventoryRules,
-  seedProductActions,
   seedRoles,
   seedWorkplaces,
 } from './scripts';
@@ -12,8 +10,6 @@ async function main() {
   console.log('Seeding application pre-requisites...');
 
   await seedRoles(prisma);
-  await seedInventoryRules(prisma);
-  await seedProductActions(prisma);
   await seedWorkplaces(prisma);
 }
 
