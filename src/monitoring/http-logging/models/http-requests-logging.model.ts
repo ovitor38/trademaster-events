@@ -1,8 +1,8 @@
 import { ulid } from 'ulid';
-import { HttpRequestsLogging as HttpRequestLogEntity } from '../entities/http-requests-logging.entity';
+import { HttpRequestsLoggingEntity as HttpRequestLogEntity } from '../entities/http-requests-logging.entity';
 import { UserModel } from 'src/modules/users/models/user.model';
 
-export class HttpRequestLogging {
+export class HttpRequestLoggingModel {
   id: string;
   ip: string;
   method: string;

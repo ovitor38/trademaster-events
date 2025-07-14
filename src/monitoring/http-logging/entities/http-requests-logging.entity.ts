@@ -1,4 +1,4 @@
-export class HttpRequestsLogging {
+export class HttpRequestsLoggingEntity {
   id: string;
   ip: string;
   method: string;
