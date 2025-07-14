@@ -10,10 +10,8 @@ import { HealthCheckModule } from './modules/health-check/health-check.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { RolesModule } from './modules/roles/roles.module';
-import { APP_FILTER } from '@nestjs/core';
-import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
-import { AllExceptionsFilter } from './errors/error.handler';
-import { GlobalExceptionHandler } from './exceptions/abstract/global-exception-handler.filter';
+import { SentryModule } from '@sentry/nestjs/setup';
+import { HttpLoggingModule } from './monitoring/http-logging/http-logging.module';
 
 @Module({
   imports: [
@@ -29,6 +27,7 @@ import { GlobalExceptionHandler } from './exceptions/abstract/global-exception-h
     UsersModule,
     AuthModule,
     RolesModule,
+    HttpLoggingModule,
   ],
   controllers: [AppController],
   providers: [AppService],

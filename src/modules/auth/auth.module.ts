@@ -37,7 +37,7 @@ import { ForgotPasswordRequestModel } from './models/forgot-pwd-request.model';
     forwardRef(() => UsersModule),
     MailerModule,
   ],
-  exports: [JwtManagementService, AuthRepository],
+  exports: [AuthService, JwtManagementService, AuthRepository],
 })
 export class AuthModule implements OnModuleInit {
   constructor(private readonly configService: ConfigService) {}
