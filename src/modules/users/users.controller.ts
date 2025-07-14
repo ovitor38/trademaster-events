@@ -38,7 +38,6 @@ import { FileValidationPipe } from '../../utils/file-validation.pipe';
 import { UpdateEmployeePasswordDto } from './dto/req/update-employee-password.dto';
 import { Authenticated } from '../../decorators/authenticated.decorator';
 import { AuthenticatedModel } from '../auth/models/authenticated.model';
-import { AppHttpException } from 'src/errors/generic-exception';
 
 @ApiSecurity('bearer')
 @Controller('users')
@@ -63,7 +62,6 @@ export class UsersController {
   @Public()
   @ApiResponse({ status: 200, type: ListEmployeeResDto, isArray: true })
   findAll(@BuildApiBaseUrl() apiBaseUrl: string) {
-    throw new AppHttpException('This is a test error');
     return this.usersService.findAll(apiBaseUrl);
   }
 
