@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { HttpLoggingRepository } from './http-logging.repository';
 import { Request } from 'express';
-import { HttpRequestLogging } from './models/http-requests-logging.model';
+import { HttpRequestLoggingModel } from './models/http-requests-logging.model';
 import { AuthService } from 'src/modules/auth/auth.service';
 
 @Injectable()
@@ -50,17 +50,18 @@ export class HttpLoggingService {
     const user = await this.authService.findUserByToken(authorization);
     const requestIp = this.extractIp(request);
 
-    const httpRequestLog = new HttpRequestLogging(
+    const httpRequestLog = new HttpRequestLoggingModel(
       requestIp,
       requestData.method,
       requestData.path,
       requestData.url,
+      JSON.stringify(requestData.params),
       JSON.stringify(requestData.body),
       authorization,
       user,
     );
 
-    await this.httpLoggingRepository.save(httpRequestLog.toEntity());
+    await this.httpLoggingRepository.save(httpRequestLog);
   }
 
   private extractAuthorization(request: Request) {
@@ -73,10 +74,11 @@ export class HttpLoggingService {
       method: string;
       path: string;
       url: string;
+      params: string;
       body: object;
     };
 
-    const { method, url, body } = request;
+    const { method, url, body, params } = request;
     const path = request.route?.path;
 
     const requestData: RequestData = JSON.parse(
@@ -84,6 +86,7 @@ export class HttpLoggingService {
         method,
         path,
         url,
+        params,
         body,
       }),
     );
