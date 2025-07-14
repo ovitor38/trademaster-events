@@ -7,6 +7,7 @@ export class HttpRequestLoggingModel {
   method: string;
   path: string;
   url: string;
+  params?: string;
   body?: string;
   authorization: string;
   user?: UserModel;
@@ -16,6 +17,7 @@ export class HttpRequestLoggingModel {
     method: string,
     path: string,
     url: string,
+    params: string,
     body: string,
     authorization: string,
     user: UserModel,
@@ -25,6 +27,7 @@ export class HttpRequestLoggingModel {
     this.ip = ip;
     this.method = method;
     this.path = path;
+    this.params = params;
     this.url = url;
     this.body = body;
     this.authorization = authorization;
