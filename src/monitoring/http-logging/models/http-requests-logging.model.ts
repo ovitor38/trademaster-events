@@ -1,5 +1,4 @@
 import { ulid } from 'ulid';
-import { HttpRequestsLoggingEntity as HttpRequestLogEntity } from '../entities/http-requests-logging.entity';
 import { UserModel } from 'src/modules/users/models/user.model';
 
 export class HttpRequestLoggingModel {
@@ -30,18 +29,5 @@ export class HttpRequestLoggingModel {
     this.body = body;
     this.authorization = authorization;
     this.user = user;
-  }
-
-  toEntity(): HttpRequestLogEntity {
-    return new HttpRequestLogEntity(
-      this.id,
-      this.ip,
-      this.method,
-      this.path,
-      this.url,
-      this.body,
-      this.authorization,
-      this.user?.id ?? null,
-    );
   }
 }
