@@ -31,6 +31,25 @@ model User {
   @@map("users")
 }
 
+model HttpRequestLogging {
+  id            String   @id @default(ulid()) @db.Char(26)
+  ip            String   @db.VarChar(45)
+  method        String   @db.VarChar(10)
+  path          String?  @db.Text
+  url           String   @db.Text
+  params        String?  @db.Text
+  body          String?  @db.Text
+  authorization String?  @db.Text
+  user_id       String?  @db.Char(26)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  user User? @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+  @@map("http_requests_logging")
+}
+
 model Role {
   id         String   @id @default(ulid()) @db.Char(26)
   name       String   @db.VarChar(255)
@@ -98,20 +117,13 @@ model ProfilePicture {
   @@map("profile_pictures")
 }
 
-model HttpRequestLogging {
-  id            String   @id @default(ulid()) @db.Char(26)
-  ip            String   @db.VarChar(45)
-  method        String   @db.VarChar(10)
-  path          String?  @db.Text
-  url           String   @db.Text
-  body          String?  @db.Text
-  authorization String?  @db.Text
-  user_id       String?  @db.Char(26)
-  created_at    DateTime @default(now())
-  updated_at    DateTime @updatedAt
+model Workplaces {
+  id         String   @id @default(ulid()) @db.Char(26)
+  name       String   @db.VarChar(120)
+  key        String   @unique @db.VarChar(255)
+  type       String   @db.VarChar(255)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
 
-  user User? @relation(fields: [user_id], references: [id])
-  
-  @@index([user_id])
-  @@map("http_requests_logging")
+  @@map("workplaces")
 }
