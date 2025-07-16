@@ -14,7 +14,7 @@ export async function seedWorkplaces(
     {
       id: ulid(),
       name: 'Escritório Paulista',
-      enum_value: Workplace.ESCRITORIO_PAULISTA,
+      key: Workplace.ESCRITORIO_PAULISTA,
       type: 'OFFICE',
       created_at: new Date(),
       updated_at: new Date(),
@@ -22,7 +22,7 @@ export async function seedWorkplaces(
     {
       id: ulid(),
       name: 'Loja Anália',
-      enum_value: Workplace.LOJA_ANALIA,
+      key: Workplace.LOJA_ANALIA,
       type: 'STORE',
       created_at: new Date(),
       updated_at: new Date(),
@@ -30,7 +30,7 @@ export async function seedWorkplaces(
     {
       id: ulid(),
       name: 'Loja Ibirapuera',
-      enum_value: Workplace.LOJA_IBIRAPUERA,
+      key: Workplace.LOJA_IBIRAPUERA,
       type: 'STORE',
       created_at: new Date(),
       updated_at: new Date(),
@@ -38,8 +38,8 @@ export async function seedWorkplaces(
   ];
 
   for (const workplace of workplaces) {
-    await prisma.workplace.upsert({
-      where: { enum_value: workplace.enum_value },
+    await prisma.workplaces.upsert({
+      where: { key: workplace.key },
       update: workplace,
       create: workplace,
     });

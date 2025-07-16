@@ -1,91 +1,48 @@
 import { Injectable } from '@nestjs/common';
-import { HttpRequestsLogging as HttpRequestsLoggingEntity } from './entities/http-requests-logging.entity';
 import { PrismaService } from 'src/db/prisma/prisma.service';
+import { HttpRequestsLoggingMapper } from './mapper/http-requests-logging.mapper';
+import { UserMapper } from 'src/modules/users/mapper/user.mapper';
+import { HttpRequestLoggingModel } from './models/http-requests-logging.model';
 
 @Injectable()
 export class HttpLoggingRepository {
   constructor(private readonly dbPrisma: PrismaService) {}
 
-  async save(entity: HttpRequestsLoggingEntity) {
-    await this.dbPrisma.$executeRaw`
-      INSERT INTO http_requests_logging (
-        id
-        ,ip
-        ,method
-        ,path
-        ,url
-        ,body
-        ,authorization
-        ,user_id
-      ) VALUES (
-        ${entity.id}
-        ,${entity.ip}
-        ,${entity.method}
-        ,${entity.path}
-        ,${entity.url}
-        ,${entity.body}
-        ,${entity.authorization}
-        ,${entity.user_id}
-      );
-    `;
+  async save(model: HttpRequestLoggingModel) {
+    const entity = HttpRequestsLoggingMapper.toEntity(model);
+
+    await this.dbPrisma.httpRequestLogging.create({
+      data: entity,
+    });
   }
 
-  async findByUserId(userId: string): Promise<HttpRequestsLoggingEntity[]> {
-    const result = await this.dbPrisma.$queryRaw<HttpRequestsLoggingEntity[]>`
-      SELECT 
-        id
-        ,ip
-        ,method
-        ,path
-        ,url
-        ,body
-        ,authorization
-        ,user_id
-      FROM http_requests_logging
-      WHERE user_id = ${userId};
-    `;
+  async findByUserId(userId: string): Promise<HttpRequestLoggingModel[]> {
+    const results = await this.dbPrisma.httpRequestLogging.findMany({
+      where: {
+        user_id: userId,
+      },
+      include: {
+        user: true,
+      },
+    });
 
-    return result.map(
-      (row) =>
-        new HttpRequestsLoggingEntity(
-          row.id,
-          row.ip,
-          row.method,
-          row.path,
-          row.url,
-          row.body,
-          row.authorization,
-          row.user_id,
-        ),
-    );
+    if (!results || results.length === 0) {
+      return null;
+    }
+
+    return results.map((result) => {
+      const user = UserMapper.toModel(result.user);
+      return HttpRequestsLoggingMapper.toModel(result, user);
+    });
   }
 
-  async findAll(): Promise<HttpRequestsLoggingEntity[]> {
-    const result = await this.dbPrisma.$queryRaw<HttpRequestsLoggingEntity[]>`
-      SELECT 
-        id
-        ,ip
-        ,method
-        ,path
-        ,url
-        ,body
-        ,authorization
-        ,user_id
-      FROM http_requests_logging;
-    `;
-
-    return result.map(
-      (row) =>
-        new HttpRequestsLoggingEntity(
-          row.id,
-          row.ip,
-          row.method,
-          row.path,
-          row.url,
-          row.body,
-          row.authorization,
-          row.user_id,
-        ),
-    );
+  async findAll(): Promise<HttpRequestLoggingModel[]> {
+    const results = await this.dbPrisma.httpRequestLogging.findMany({
+      include: { user: true },
+    });
+    return results.map((result) => {
+      const user = UserMapper.toModel(result.user);
+      return HttpRequestsLoggingMapper.toModel(result, user);
+    });
   }
 }

@@ -1,9 +1,10 @@
-export class HttpRequestsLogging {
+export class HttpRequestsLoggingEntity {
   id: string;
   ip: string;
   method: string;
   path: string;
   url: string;
+  params: string;
   body: string;
   authorization: string;
   user_id: string;
@@ -14,6 +15,7 @@ export class HttpRequestsLogging {
     method: string,
     path: string,
     url: string,
+    params: string,
     body: string,
     authorization: string,
     user_id: string,
@@ -23,6 +25,7 @@ export class HttpRequestsLogging {
     this.method = method;
     this.path = path;
     this.url = url;
+    this.params = params;
     this.body = body;
     this.authorization = authorization;
     this.user_id = user_id;
