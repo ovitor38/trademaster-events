@@ -55,7 +55,7 @@ export class MailerService {
 
   async sendForgotPasswordEmail(email: string, token: string) {
     const resetPasswordUrl = `${this.webAppUrl}/reset-password/${token}/reset`;
-    const assetUrlLogo = this.getSvgAsBase64('logo-orit.svg');
+    const assetUrlLogo = this.getSvgAsBase64('logo-reserve-center.svg');
     const assetUrlResetPwd = this.getSvgAsBase64('reset-password.svg');
 
     const template = this.getTemplateFile('forgot-password');
