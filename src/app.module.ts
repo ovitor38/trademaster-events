@@ -6,12 +6,9 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './db/prisma/prisma.module';
-import { HealthCheckModule } from './modules/health-check/health-check.module';
-import { UsersModule } from './modules/users/users.module';
-import { AuthModule } from './modules/auth/auth.module';
-import { RolesModule } from './modules/roles/roles.module';
 import { SentryModule } from '@sentry/nestjs/setup';
-import { HttpLoggingModule } from './monitoring/http-logging/http-logging.module';
+import { RabbitMQModule } from './queues/rabbitmq.module';
+import { OrdersModule } from './modules/orders/orders.module';
 
 @Module({
   imports: [
@@ -22,12 +19,9 @@ import { HttpLoggingModule } from './monitoring/http-logging/http-logging.module
     }),
     ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
-    HealthCheckModule,
     HttpModule,
-    UsersModule,
-    AuthModule,
-    RolesModule,
-    HttpLoggingModule,
+    RabbitMQModule,
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

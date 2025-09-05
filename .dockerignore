@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+npm-debug.log
+coverage
+.env
+postgres_data
+rabbitmq_data
+*.log

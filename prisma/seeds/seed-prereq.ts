@@ -1,16 +1,12 @@
 import { PrismaClient } from '@prisma/client';
-import {
-  seedRoles,
-  seedWorkplaces,
-} from './scripts';
+import { mainSeed } from './scripts';
 
 const prisma = new PrismaClient();
 
 async function main() {
   console.log('Seeding application pre-requisites...');
 
-  await seedRoles(prisma);
-  await seedWorkplaces(prisma);
+  await mainSeed(prisma);
 }
 
 main()

@@ -45,7 +45,7 @@ describe('Users (e2e)', () => {
 
   describe('/api/v1/users (POST)', () => {
     it('throw user email already exists', async () => {
-      const commomEmail = 'jane.doe@orit.com.br';
+      const commomEmail = 'jane.doe@trademaster.com.br';
       const user = await UsersFactory.userB();
       user.email = commomEmail;
       await app.get(UsersRepository).save(user);
@@ -87,7 +87,7 @@ describe('Users (e2e)', () => {
     it('create a new user (no picture)', async () => {
       const employeeDto: CreateEmployeeDto = {
         name: 'John Doe',
-        email: 'john.doe@orit.com.br',
+        email: 'john.doe@trademaster.com.br',
         cpf: TestUtils.generateCpf(),
         password: ulid(),
         workplace: Workplace.ESCRITORIO_OSCAR,
@@ -138,7 +138,7 @@ describe('Users (e2e)', () => {
       const newPicture = await PictureFactory.generatePicture();
       const employeeDto: CreateEmployeeDto = {
         name: 'Jane Doe',
-        email: 'jane.doe@orit.com.br',
+        email: 'jane.doe@trademaster.com.br',
         cpf: TestUtils.generateCpf(),
         password: ulid(),
         workplace: Workplace.ESCRITORIO_OSCAR,
@@ -209,7 +209,7 @@ describe('Users (e2e)', () => {
       const file = await FileFactory.generateFile('txt', 1);
       const employeeDto: CreateEmployeeDto = {
         name: 'Invalid Picture User',
-        email: 'invalid.picture@orit.com.br',
+        email: 'invalid.picture@trademaster.com.br',
         cpf: TestUtils.generateCpf(),
         password: ulid(),
         workplace: Workplace.ESCRITORIO_OSCAR,

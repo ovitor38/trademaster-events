@@ -16,7 +16,7 @@ export class UsersFactory {
     );
 
     const user = new UserModel(
-      'test.user@orit.com.br',
+      'test.user@trademaster.com.br',
       await bcrypt.hash('Test@123', 10),
       'Usuário teste',
       'Tecnologia',
@@ -40,7 +40,7 @@ export class UsersFactory {
     );
 
     const user = new UserModel(
-      'poseidon@orit.com.br',
+      'poseidon@trademaster.com.br',
       await bcrypt.hash('Senha@01', 10),
       'Poseidon',
       'Operações',
@@ -64,7 +64,7 @@ export class UsersFactory {
     );
 
     const user = new UserModel(
-      'artemis@orit.com.br',
+      'artemis@trademaster.com.br',
       await bcrypt.hash('Senha@01', 10),
       'Artemis',
       'Operações',
@@ -88,7 +88,7 @@ export class UsersFactory {
     );
 
     const user = new UserModel(
-      'hermes@orit.com.br',
+      'hermes@trademaster.com.br',
       await bcrypt.hash('Senha@01', 10),
       'Hermes',
       'Operações',
@@ -112,7 +112,7 @@ export class UsersFactory {
     );
 
     const user = new UserModel(
-      'athena@orit.com.br',
+      'athena@trademaster.com.br',
       await bcrypt.hash('Senha@01', 10),
       'Athena',
       'Operações',
